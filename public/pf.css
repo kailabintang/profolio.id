@@ -1,0 +1,780 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Nunito:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+/* Profolio: gaya portofolio.
+   Satu pola isi untuk semua template: nama, bidang, tagline, tentang, karya, kontak.
+   Yang berbeda hanya tata letak dan karakter per profesi. */
+.pf {
+  --bg: #fff;
+  --fg: #0f172a;
+  --mut: #475569;
+  --acc: #1d4ed8;
+  --line: #e2e8f0;
+  --fh: "Plus Jakarta Sans", system-ui, sans-serif;
+  --fb: "Plus Jakarta Sans", system-ui, sans-serif;
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--fb);
+  line-height: 1.6;
+  padding: 44px 48px 36px;
+}
+.pf * {
+  box-sizing: border-box;
+}
+.pf-head {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pf-foto {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--line);
+}
+.pf h1 {
+  font: 800 40px/1.08 var(--fh);
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.pf .bid {
+  color: var(--acc);
+  font-weight: 600;
+  margin: 6px 0 0;
+}
+.pf .tag {
+  font: 400 18px/1.45 var(--fb);
+  margin: 10px 0 0;
+  color: var(--mut);
+}
+.pf h2 {
+  font: 700 12px var(--fb);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 40px 0 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fg);
+  color: var(--mut);
+}
+.pf p {
+  margin: 0;
+}
+.pf section > p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.pf .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.pf figure {
+  margin: 0;
+}
+.pf figure img,
+.pf .noimg {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: var(--line);
+  display: block;
+}
+.pf h3 {
+  font: 700 16px/1.3 var(--fh);
+  margin: 10px 0 2px;
+}
+.pf figcaption p {
+  color: var(--mut);
+  font-size: 14px;
+}
+.pf .kontak {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fg);
+  color: var(--mut);
+  font-size: 14px;
+}
+.pf .brand {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.pf a {
+  color: var(--acc);
+}
+.pf .kosong {
+  opacity: 0.45;
+}
+.pf [contenteditable] {
+  outline: none;
+  border-radius: 2px;
+}
+.pf [contenteditable]:hover,
+.pf [contenteditable]:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 35%, transparent);
+}
+.pf [contenteditable]:empty::before {
+  content: attr(data-ph);
+  opacity: 0.5;
+}
+
+/* ===== Klasik (gratis): dua kolom seperti CV ===== */
+.pf[data-tema="klasik"] {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  padding: 0;
+  background: linear-gradient(90deg, #f1f5f9 260px, #fff 260px);
+}
+.pf[data-tema="klasik"] .pf-head {
+  grid-column: 1;
+  grid-row: 1/3;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 44px 28px 8px;
+}
+.pf[data-tema="klasik"] .pf-foto {
+  width: 96px;
+  height: 96px;
+  border-radius: 2px;
+}
+.pf[data-tema="klasik"] h1 {
+  font-size: 28px;
+}
+.pf[data-tema="klasik"] .tag {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.pf[data-tema="klasik"] section {
+  grid-column: 2;
+  padding: 40px 44px 0;
+}
+.pf[data-tema="klasik"] section:first-of-type {
+  padding-top: 44px;
+}
+.pf[data-tema="klasik"] h2 {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+.pf[data-tema="klasik"] section > p {
+  font-size: 19px;
+  line-height: 1.55;
+}
+.pf[data-tema="klasik"] .grid {
+  display: flex;
+  flex-direction: column;
+}
+.pf[data-tema="klasik"] figure {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pf[data-tema="klasik"] figure img,
+.pf[data-tema="klasik"] .noimg {
+  width: 140px;
+  height: 96px;
+  aspect-ratio: auto;
+  flex: none;
+}
+.pf[data-tema="klasik"] h3 {
+  font-size: 18px;
+  margin: 0 0 2px;
+}
+.pf[data-tema="klasik"] .kontak {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0;
+  border: 0;
+  padding: 24px 28px 32px;
+}
+
+/* ===== Template profesi (berlangganan): kartu membulat, warna per profesi ===== */
+.pf:not([data-tema="klasik"]) {
+  max-width: 900px;
+  padding: 28px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.pf:not([data-tema="klasik"]) .pf-head {
+  background: var(--hero);
+  color: var(--herofg);
+  border-radius: 32px;
+  padding: 34px;
+  gap: 22px;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+}
+.pf:not([data-tema="klasik"]) .pf-foto {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  flex: none;
+}
+.pf:not([data-tema="klasik"]) h1 {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.pf:not([data-tema="klasik"]) .bid {
+  display: inline-block;
+  background: var(--pill);
+  color: var(--pillfg);
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 14px 0 0;
+}
+.pf:not([data-tema="klasik"]) .tag {
+  color: inherit;
+  opacity: 0.92;
+  font-size: 17px;
+  margin-top: 12px;
+  max-width: 520px;
+}
+.pf:not([data-tema="klasik"]) section {
+  margin-top: 14px;
+}
+.pf:not([data-tema="klasik"]) section:not(:has(.grid)) {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 24px 28px;
+}
+.pf:not([data-tema="klasik"]) h2 {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--mut);
+}
+.pf:not([data-tema="klasik"]) section > p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.pf:not([data-tema="klasik"]) .grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.pf:not([data-tema="klasik"]) figure {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 10px;
+}
+.pf:not([data-tema="klasik"]) figure:nth-child(3n + 1) {
+  background: var(--t1, var(--card));
+}
+.pf:not([data-tema="klasik"]) figure:nth-child(3n + 2) {
+  background: var(--t2, var(--card));
+}
+.pf:not([data-tema="klasik"]) figure:nth-child(3n) {
+  background: var(--t3, var(--card));
+}
+.pf:not([data-tema="klasik"]) figure img,
+.pf:not([data-tema="klasik"]) .noimg {
+  border-radius: 16px;
+  aspect-ratio: 4/3;
+}
+.pf:not([data-tema="klasik"]) .noimg {
+  background: rgba(0, 0, 0, 0.08);
+}
+.pf:not([data-tema="klasik"]) figcaption {
+  padding: 10px 6px 4px;
+}
+.pf:not([data-tema="klasik"]) h3 {
+  font-size: 16px;
+  margin: 0 0 2px;
+}
+.pf:not([data-tema="klasik"]) figcaption p {
+  color: var(--mut);
+  font-size: 13.5px;
+}
+.pf:not([data-tema="klasik"]) .kontak {
+  margin-top: 14px;
+  padding: 14px 22px;
+  border: 0;
+  background: var(--card);
+  border-radius: 99px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--mut);
+  font-size: 14px;
+}
+.pf:not([data-tema="klasik"]) .brand {
+  margin: 0;
+}
+
+/* daftar baris (penulis, developer, musisi) */
+.pf[data-tema="penulis"] .grid,
+.pf[data-tema="dev"] .grid,
+.pf[data-tema="musisi"] .grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: k;
+}
+.pf[data-tema="penulis"] figure,
+.pf[data-tema="dev"] figure,
+.pf[data-tema="musisi"] figure {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  counter-increment: k;
+  background: var(--card);
+}
+.pf[data-tema="penulis"] figure:nth-child(n),
+.pf[data-tema="dev"] figure:nth-child(n),
+.pf[data-tema="musisi"] figure:nth-child(n) {
+  background: var(--card);
+}
+.pf[data-tema="penulis"] figure img,
+.pf[data-tema="dev"] figure img,
+.pf[data-tema="dev"] .noimg,
+.pf[data-tema="musisi"] figure img {
+  order: 3;
+  width: 76px;
+  height: 56px;
+  aspect-ratio: auto;
+  flex: none;
+  margin-left: auto;
+}
+.pf[data-tema="penulis"] .noimg,
+.pf[data-tema="musisi"] .noimg {
+  display: none;
+}
+.pf[data-tema="penulis"] figcaption,
+.pf[data-tema="dev"] figcaption,
+.pf[data-tema="musisi"] figcaption {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+/* Desain Grafis: Studio */
+.pf[data-tema="desain"] {
+  --bg: #f2efe8;
+  --fg: #1d1b17;
+  --mut: #6b665a;
+  --acc: #3d5afe;
+  --card: #fff;
+  --hero: #3d5afe;
+  --herofg: #fff;
+  --pill: #ffd1e0;
+  --pillfg: #1d1b17;
+  --t1: #3d5afe;
+  --t2: #ffd84a;
+  --t3: #ffb199;
+  --fh: "Bricolage Grotesque", system-ui, sans-serif;
+  --fb: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.pf[data-tema="desain"] h1 {
+  font-size: 62px;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+.pf[data-tema="desain"] figure:nth-child(3n + 1) h3 {
+  color: #fff;
+}
+.pf[data-tema="desain"] figure:nth-child(3n + 1) figcaption p {
+  color: #dce3ff;
+}
+.pf[data-tema="desain"] .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pf[data-tema="desain"] figure:first-child {
+  grid-column: span 2;
+}
+.pf[data-tema="desain"] figure:first-child img,
+.pf[data-tema="desain"] figure:first-child .noimg {
+  aspect-ratio: 2/1;
+}
+
+/* Fotografi: Galeri */
+.pf[data-tema="fotografi"] {
+  --bg: #1c1b19;
+  --fg: #f4eee3;
+  --mut: #b5ad9f;
+  --acc: #e8c07d;
+  --card: #2e2c28;
+  --hero: #2e2c28;
+  --herofg: #f4eee3;
+  --pill: #e8c07d;
+  --pillfg: #1c1b19;
+  --fh: "DM Serif Display", Georgia, serif;
+  --fb: "DM Sans", system-ui, sans-serif;
+}
+.pf[data-tema="fotografi"] h1 {
+  font: 400 52px/1.02 var(--fh);
+  letter-spacing: -0.01em;
+}
+.pf[data-tema="fotografi"] .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pf[data-tema="fotografi"] figure:first-child {
+  grid-column: 1/-1;
+}
+.pf[data-tema="fotografi"] figure:first-child img,
+.pf[data-tema="fotografi"] figure:first-child .noimg {
+  aspect-ratio: 2.2/1;
+}
+.pf[data-tema="fotografi"] figure img,
+.pf[data-tema="fotografi"] .noimg {
+  aspect-ratio: 1/1;
+}
+.pf[data-tema="fotografi"] h3 {
+  font: 400 18px/1.3 var(--fh);
+}
+
+/* Penulis: Jurnal */
+.pf[data-tema="penulis"] {
+  --bg: #faf3e6;
+  --fg: #2a2118;
+  --mut: #7a6c58;
+  --acc: #2f5d50;
+  --card: #fff;
+  --hero: #2f5d50;
+  --herofg: #faf3e6;
+  --pill: rgba(250, 243, 230, 0.2);
+  --pillfg: #faf3e6;
+  --fh: "Newsreader", Georgia, serif;
+  --fb: "DM Sans", system-ui, sans-serif;
+}
+.pf[data-tema="penulis"] h1 {
+  font: 500 54px/1.02 var(--fh);
+  letter-spacing: -0.025em;
+}
+.pf[data-tema="penulis"] .tag {
+  font: italic 500 22px/1.35 var(--fh);
+}
+.pf[data-tema="penulis"] h3 {
+  font: 700 22px/1.25 var(--fh);
+  letter-spacing: -0.01em;
+}
+.pf[data-tema="penulis"] figure::before {
+  content: counter(k, decimal-leading-zero);
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #f6d9b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 13px var(--fb);
+  color: var(--fg);
+}
+.pf[data-tema="penulis"] figure:nth-child(3n + 2)::before {
+  background: #d8eadf;
+}
+.pf[data-tema="penulis"] figure:nth-child(3n)::before {
+  background: #e5ddf5;
+}
+
+/* Video dan Motion: Showreel */
+.pf[data-tema="video"] {
+  --bg: #12141f;
+  --fg: #f2f1f7;
+  --mut: #b1b0c4;
+  --acc: #ff5c7a;
+  --card: #222538;
+  --hero: #3a3f8f;
+  --herofg: #fff;
+  --pill: #ff5c7a;
+  --pillfg: #fff;
+  --fh: "Bricolage Grotesque", system-ui, sans-serif;
+  --fb: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.pf[data-tema="video"] .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pf[data-tema="video"] figure:first-child {
+  grid-column: 1/-1;
+}
+.pf[data-tema="video"] figure img,
+.pf[data-tema="video"] .noimg {
+  aspect-ratio: 16/9;
+}
+.pf[data-tema="video"] figure:first-child img,
+.pf[data-tema="video"] figure:first-child .noimg {
+  aspect-ratio: 21/9;
+}
+.pf[data-tema="video"] h3::before {
+  content: "\25B6";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #ff5c7a;
+  color: #fff;
+  font-size: 9px;
+  padding-left: 2px;
+  vertical-align: 1px;
+}
+
+/* Developer: Repo */
+.pf[data-tema="dev"] {
+  --bg: #eef2f5;
+  --fg: #13202b;
+  --mut: #5a6b78;
+  --acc: #1e9e68;
+  --card: #fff;
+  --hero: #13202b;
+  --herofg: #eaf2f7;
+  --pill: #7cf2b2;
+  --pillfg: #13202b;
+  --fh: "Plus Jakarta Sans", system-ui, sans-serif;
+  --fb: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.pf[data-tema="dev"] .bid,
+.pf[data-tema="dev"] h2,
+.pf[data-tema="dev"] .kontak {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.pf[data-tema="dev"] h3 {
+  font:
+    500 16px "JetBrains Mono",
+    ui-monospace,
+    monospace;
+}
+.pf[data-tema="dev"] figure::before {
+  content: counter(k, decimal-leading-zero);
+  flex: none;
+  width: 30px;
+  font:
+    500 13px "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  color: #8a9aa6;
+}
+
+/* UI/UX: Studi kasus */
+.pf[data-tema="uiux"] {
+  --bg: #fbf6ee;
+  --fg: #1f1a14;
+  --mut: #6a6258;
+  --acc: #f2704a;
+  --card: #fff;
+  --hero: #f2704a;
+  --herofg: #fff;
+  --pill: rgba(255, 255, 255, 0.25);
+  --pillfg: #fff;
+  --t1: #ffd9c9;
+  --t2: #d8eedc;
+  --t3: #ffe7a8;
+  --fh: "Bricolage Grotesque", system-ui, sans-serif;
+  --fb: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.pf[data-tema="uiux"] h1 {
+  font-size: 50px;
+}
+
+/* Ilustrator: Sketsa */
+.pf[data-tema="ilustrator"] {
+  --bg: #fff1d6;
+  --fg: #2b1f3a;
+  --mut: #7a6c8a;
+  --acc: #7c6cf0;
+  --card: #fff;
+  --hero: #7c6cf0;
+  --herofg: #fff;
+  --pill: #ff7a59;
+  --pillfg: #fff;
+  --fh: "Fraunces", Georgia, serif;
+  --fb: "Nunito", system-ui, sans-serif;
+}
+.pf[data-tema="ilustrator"] .pf-head {
+  border-radius: 44px 44px 44px 110px;
+}
+.pf[data-tema="ilustrator"] h1 {
+  font: 800 54px/0.98 var(--fh);
+  letter-spacing: -0.03em;
+}
+.pf[data-tema="ilustrator"] h3 {
+  font: 800 18px/1.25 var(--fh);
+}
+.pf[data-tema="ilustrator"] figure {
+  border-radius: 26px;
+  padding: 12px;
+  transform: rotate(-1.5deg);
+}
+.pf[data-tema="ilustrator"] figure:nth-child(even) {
+  transform: rotate(1.2deg);
+  margin-top: 10px;
+}
+
+/* Arsitek dan Interior: Denah */
+.pf[data-tema="arsitek"] {
+  --bg: #efebe3;
+  --fg: #25221c;
+  --mut: #6a6458;
+  --acc: #7e9a74;
+  --card: #fff;
+  --hero: #25221c;
+  --herofg: #efebe3;
+  --pill: #c9d5c0;
+  --pillfg: #25221c;
+  --t1: #f4d9c4;
+  --t2: #d9e3ee;
+  --t3: #e3e8c9;
+  --fh: "DM Serif Display", Georgia, serif;
+  --fb: "DM Sans", system-ui, sans-serif;
+}
+.pf[data-tema="arsitek"] h1 {
+  font: 400 52px/1.02 var(--fh);
+  letter-spacing: -0.01em;
+}
+.pf[data-tema="arsitek"] h3 {
+  font: 400 20px/1.2 var(--fh);
+}
+
+/* Musisi: Rilisan */
+.pf[data-tema="musisi"] {
+  --bg: #18151f;
+  --fg: #f5efe6;
+  --mut: #b9b0c7;
+  --acc: #ffc857;
+  --card: #2a2535;
+  --hero: #ff6b4a;
+  --herofg: #18151f;
+  --pill: #18151f;
+  --pillfg: #ffc857;
+  --fh: "Bricolage Grotesque", system-ui, sans-serif;
+  --fb: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.pf[data-tema="musisi"] h1 {
+  font-size: 60px;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.pf[data-tema="musisi"] figure::before {
+  content: "\25B6";
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #18151f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding-left: 3px;
+}
+
+/* Content Creator: Kanal */
+.pf[data-tema="kreator"] {
+  --bg: #fff8ec;
+  --fg: #1b1a17;
+  --mut: #6b6558;
+  --acc: #e8590c;
+  --card: #fff;
+  --hero: #ffd84a;
+  --herofg: #1b1a17;
+  --pill: #1b1a17;
+  --pillfg: #ffd84a;
+  --t1: #c9e4ff;
+  --t2: #ffd1da;
+  --t3: #d5f0d2;
+  --fh: "Plus Jakarta Sans", system-ui, sans-serif;
+  --fb: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.pf[data-tema="kreator"] .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pf[data-tema="kreator"] figure img,
+.pf[data-tema="kreator"] .noimg {
+  aspect-ratio: 9/12;
+}
+.pf[data-tema="kreator"] figure:nth-child(even) {
+  margin-top: 22px;
+}
+.pf[data-tema="kreator"] h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .pf {
+    padding: 28px 20px 24px;
+  }
+  .pf h1 {
+    font-size: 32px;
+  }
+  .pf:not([data-tema="klasik"]) {
+    padding: 16px;
+  }
+  .pf:not([data-tema="klasik"]) .pf-head {
+    padding: 24px;
+    flex-wrap: wrap;
+  }
+  .pf:not([data-tema="klasik"]) h1,
+  .pf[data-tema="desain"] h1,
+  .pf[data-tema="musisi"] h1,
+  .pf[data-tema="ilustrator"] h1,
+  .pf[data-tema="uiux"] h1,
+  .pf[data-tema="fotografi"] h1,
+  .pf[data-tema="penulis"] h1,
+  .pf[data-tema="arsitek"] h1 {
+    font-size: 36px;
+  }
+  .pf:not([data-tema="klasik"]) section:not(:has(.grid)) {
+    padding: 20px;
+  }
+  .pf[data-tema="klasik"] {
+    display: block;
+    background: #fff;
+  }
+  .pf[data-tema="klasik"] .pf-head {
+    background: #f1f5f9;
+    padding: 28px 20px;
+  }
+  .pf[data-tema="klasik"] section {
+    padding: 28px 20px 0;
+  }
+  .pf[data-tema="klasik"] .kontak {
+    padding: 24px 20px 28px;
+  }
+  .pf[data-tema="klasik"] figure img,
+  .pf[data-tema="klasik"] .noimg {
+    width: 96px;
+    height: 72px;
+  }
+  .pf[data-tema="desain"] .grid,
+  .pf[data-tema="fotografi"] .grid,
+  .pf[data-tema="kreator"] .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf[data-tema="video"] .grid {
+    grid-template-columns: 1fr;
+  }
+  .pf[data-tema="desain"] figure:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media print {
+  .pf {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pf [contenteditable]:empty {
+    display: none;
+  }
+  .noprint {
+    display: none !important;
+  }
+}

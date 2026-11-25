@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio | Profolio</title>
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/profolio-icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pf.css">
+<style>
+body{margin:0;background:#fff;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.aksi{max-width:880px;margin:0 auto;padding:0 36px 40px;display:flex;gap:10px;flex-wrap:wrap}
+.aksi button,.aksi a{font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;padding:10px 18px;border-radius:999px;text-decoration:none}
+.aksi button{border:1px solid #d9dee8;background:#fff;color:#14213d}
+.aksi a{background:linear-gradient(135deg,#2563EB,#EC4899);color:#fff;border:0}
+.kosong-p{max-width:480px;margin:18vh auto;text-align:center;padding:0 24px}
+.kosong-p a{color:#2563EB;font-weight:700}
+</style>
+</head>
+<body>
+<article class="pf" id="pf"></article>
+<div class="aksi noprint" id="aksi" hidden>
+  <button id="pdf" type="button">Unduh PDF</button>
+  <a href="/">Buat portofoliomu sendiri</a>
+</div>
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/pf.js"></script>
+<script>
+(async () => {
+  const pf = document.getElementById("pf");
+  const slug = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
+  const sb = supabase.createClient(PROFOLIO.SUPABASE_URL, PROFOLIO.SUPABASE_ANON_KEY);
+  const { data, error } = await sb.from("portfolios").select("data").eq("slug", slug).maybeSingle();
+  if (error || !data) {
+    pf.style.display = "none";
+    const k = el("div", "kosong-p");
+    k.append(el("h1", null, "Portofolio tidak ditemukan"), el("p", null, "Link ini belum dipakai atau sudah diubah."));
+    const a = el("a", null, "Buat portofoliomu di Profolio", { href: "/" });
+    k.append(el("p", null), a);
+    document.body.prepend(k);
+    return;
+  }
+  const s = data.data;
+  document.title = (s.nama || "Portofolio") + " | Profolio";
+  renderPf(pf, s, false);
+  const bg = getComputedStyle(pf).backgroundColor;
+  document.body.style.background = bg;
+  const aksi = document.getElementById("aksi");
+  aksi.hidden = false;
+  document.getElementById("pdf").onclick = () => window.print();
+})();
+</script>
+</body>
+</html>

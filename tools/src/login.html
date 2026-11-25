@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk ke Profolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1e40af 0%,
+          #2563eb 50%,
+          #ec4899 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        color: #0f172a;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 24px;
+        padding: 32px;
+        box-shadow: 0 28px 80px rgba(15, 23, 42, 0.35);
+      }
+      .badge {
+        display: inline-block;
+        background: #fce7f3;
+        color: #be185d;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .sub {
+        margin: 0 0 22px;
+        font-size: 14px;
+        color: #475569;
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #334155;
+      }
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        font: inherit;
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+      input:focus {
+        outline: 2px solid #2563eb;
+        border-color: #2563eb;
+      }
+      .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 999px;
+        padding: 14px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #2563eb, #ec4899);
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(236, 72, 153, 0.35);
+      }
+      .btn-sec {
+        margin-top: 10px;
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 12px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+        background: #fff;
+        cursor: pointer;
+      }
+      .msg {
+        margin-top: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #be123c;
+        min-height: 18px;
+      }
+      .msg.ok {
+        color: #15803d;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #2563eb;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge" id="infoPaket" style="display: none"></div>
+      <h1 id="judulAuth">Masuk ke Akun</h1>
+      <p class="sub" id="deskAuth">
+        Masuk terlebih dahulu untuk melanjutkan langganan atau mengelola
+        portofoliomu.
+      </p>
+
+      <form id="formAuth">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="nama@email.com" />
+
+        <label for="password">Kata Sandi</label>
+        <input
+          id="password"
+          type="password"
+          required
+          minlength="6"
+          placeholder="Minimal 6 karakter"
+        />
+
+        <button class="btn" type="submit" id="btnSubmit">Masuk</button>
+        <button class="btn-sec" type="button" id="btnDaftar">
+          Daftar Akun Baru
+        </button>
+      </form>
+
+      <div class="msg" id="msg"></div>
+      <a class="back" href="/">&larr; Kembali ke Beranda</a>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script>
+      (async () => {
+        const $ = (id) => document.getElementById(id);
+        const params = new URLSearchParams(window.location.search);
+        const paketParam = (params.get("paket") || "").toLowerCase();
+
+        let tujuan = params.get("next");
+        if (!tujuan) {
+          try {
+            const p = paketParam || sessionStorage.getItem("pf_paket_tujuan");
+            if (p) {
+              tujuan = `app.html?paket=${encodeURIComponent(p)}`;
+            }
+          } catch {}
+        }
+        if (!tujuan) tujuan = "app.html";
+
+        const labelPaket =
+          paketParam ||
+          (() => {
+            try {
+              return (
+                sessionStorage.getItem("pf_paket_tujuan") || ""
+              ).toLowerCase();
+            } catch {
+              return "";
+            }
+          })();
+
+        if (labelPaket === "bulanan" || labelPaket === "tahunan") {
+          $("infoPaket").style.display = "inline-block";
+          $("infoPaket").textContent =
+            "Paket dipilih: " +
+            (labelPaket === "bulanan"
+              ? "Bulanan (Rp50.000/bln)"
+              : "Tahunan (Rp500.000/thn)");
+        }
+
+        const sb =
+          window.supabase &&
+          window.PROFOLIO?.SUPABASE_URL &&
+          window.PROFOLIO?.SUPABASE_ANON_KEY
+            ? supabase.createClient(
+                PROFOLIO.SUPABASE_URL,
+                PROFOLIO.SUPABASE_ANON_KEY,
+              )
+            : null;
+
+        function lanjutkan() {
+          try {
+            sessionStorage.removeItem("pf_paket_tujuan");
+          } catch {}
+          window.location.href = tujuan;
+        }
+
+        if (sb) {
+          const { data } = await sb.auth.getSession();
+          if (data?.session) {
+            lanjutkan();
+            return;
+          }
+        }
+
+        function setMsg(teks, ok = false) {
+          $("msg").textContent = teks;
+          $("msg").className = ok ? "msg ok" : "msg";
+        }
+
+        $("formAuth").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!sb) {
+            setMsg("Konfigurasi Supabase belum diatur di config.js.");
+            return;
+          }
+          const email = $("email").value.trim();
+          const password = $("password").value;
+          setMsg("Sedang memproses masuk...", true);
+
+          const { error } = await sb.auth.signInWithPassword({
+            email,
+            password,
+          });
+          if (error) {
+            setMsg("Gagal masuk: " + error.message);
+            return;
+          }
+          setMsg("Berhasil masuk! Mengalihkan...", true);
+          lanjutkan();
+        });
+
+        $("btnDaftar").addEventListener("click", async () => {
+          if (!sb) {
+            setMsg("Konfigurasi Supabase belum diatur di config.js.");
+            return;
+          }
+          const email = $("email").value.trim();
+          const password = $("password").value;
+          if (!email || password.length < 6) {
+            setMsg(
+              "Isi email dan kata sandi minimal 6 karakter terlebih dahulu.",
+            );
+            return;
+          }
+          setMsg("Mendaftarkan akun...", true);
+
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) {
+            setMsg("Gagal daftar: " + error.message);
+            return;
+          }
+          if (data?.session) {
+            setMsg("Akun dibuat! Mengalihkan...", true);
+            lanjutkan();
+          } else {
+            setMsg(
+              "Pendaftaran berhasil. Silakan cek email untuk verifikasi, lalu masuk kembali.",
+              true,
+            );
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Pembayaran Langganan | Profolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --mut: #475569;
+        --line: #e2e8f0;
+        --blue: #2563eb;
+        --pink: #ec4899;
+        --g: linear-gradient(135deg, #2563eb, #ec4899);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font:
+          16px/1.55 "Plus Jakarta Sans",
+          system-ui,
+          sans-serif;
+        background:
+          radial-gradient(
+            ellipse 800px 500px at 0% 0%,
+            rgba(147, 197, 253, 0.55),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 800px 500px at 100% 20%,
+            rgba(244, 114, 182, 0.28),
+            transparent 70%
+          ),
+          #f5f8ff;
+      }
+      .bar {
+        background: rgba(255, 255, 255, 0.92);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .bar-in {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .btn {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 36px 24px 72px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #fff;
+        border-radius: 24px;
+        padding: 26px;
+        box-shadow: 0 12px 40px rgba(37, 99, 235, 0.08);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        margin: 0 0 20px;
+        color: var(--mut);
+        font-size: 15px;
+      }
+      .paket-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .paket-opt {
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        background: #fff;
+        cursor: pointer;
+        text-align: left;
+        transition: 0.15s ease;
+      }
+      .paket-opt[aria-checked="true"] {
+        border-color: var(--blue);
+        background: #eff6ff;
+        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.14);
+      }
+      .paket-opt strong {
+        display: block;
+        font-size: 16px;
+      }
+      .paket-opt .harga {
+        display: block;
+        margin-top: 6px;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .paket-opt small {
+        display: block;
+        margin-top: 4px;
+        color: var(--mut);
+        font-size: 13px;
+      }
+      .benefit {
+        margin: 20px 0 0;
+        padding-left: 18px;
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .benefit li + li {
+        margin-top: 6px;
+      }
+      .ringkasan-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .ringkasan-row.total {
+        border-bottom: 0;
+        padding-top: 14px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .utama {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--g);
+        color: #fff;
+        font:
+          700 15px "Plus Jakarta Sans",
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(236, 72, 153, 0.32);
+      }
+      .utama:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .msg {
+        margin-top: 12px;
+        font-size: 14px;
+        min-height: 20px;
+      }
+      .box-warn {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        font-size: 14px;
+      }
+      .box-ok {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #ecfdf3;
+        border: 1px solid #abefc6;
+        color: #067647;
+        font-size: 14px;
+      }
+      @media (max-width: 820px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        .paket-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-in">
+        <a class="brand" href="/">Profolio</a>
+        <div>
+          <a class="btn" href="/app.html">Ke editor</a>
+          <a class="btn" href="/">Beranda</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h1>Pilih paket langganan</h1>
+        <p class="sub">
+          Pembayaran diproses aman melalui Midtrans (QRIS, Transfer Bank,
+          E-Wallet, atau Kartu).
+        </p>
+
+        <div class="paket-grid" role="radiogroup" aria-label="Pilihan paket">
+          <button
+            type="button"
+            class="paket-opt"
+            data-paket="bulanan"
+            aria-checked="true"
+          >
+            <strong>Bulanan</strong>
+            <span class="harga">Rp 49.000</span>
+            <small>Aktif 30 hari sejak pembayaran berhasil</small>
+          </button>
+          <button
+            type="button"
+            class="paket-opt"
+            data-paket="tahunan"
+            aria-checked="false"
+          >
+            <strong>Tahunan</strong>
+            <span class="harga">Rp 399.000</span>
+            <small>Aktif 365 hari (lebih hemat)</small>
+          </button>
+        </div>
+
+        <ul class="benefit">
+          <li>Akses penuh seluruh template tema &amp; gaya portofolio</li>
+          <li>Bantuan AI merapikan profil dan karya tanpa batas</li>
+          <li>Tanpa watermark Profolio &amp; dukungan domain sendiri</li>
+        </ul>
+      </section>
+
+      <aside class="card">
+        <h2 style="margin: 0 0 14px; font-size: 20px">Ringkasan pesanan</h2>
+        <div class="ringkasan-row">
+          <span>Akun</span>
+          <strong id="infoAkun">Memeriksa sesi...</strong>
+        </div>
+        <div class="ringkasan-row">
+          <span>Paket dipilih</span>
+          <strong id="infoPaket">Bulanan</strong>
+        </div>
+        <div class="ringkasan-row total">
+          <span>Total bayar</span>
+          <span id="infoHarga">Rp 49.000</span>
+        </div>
+
+        <div id="boxLogin" class="box-warn" hidden>
+          Kamu perlu login terlebih dahulu sebelum melanjutkan pembayaran.
+          <div style="margin-top: 10px">
+            <a class="btn" id="linkLogin" href="/login.html"
+              >Masuk / Daftar sekarang</a
+            >
+          </div>
+        </div>
+
+        <button id="bayarBtn" class="utama" type="button">
+          Bayar sekarang dengan Midtrans
+        </button>
+        <p id="msg" class="msg" role="alert"></p>
+        <div id="suksesBox" class="box-ok" hidden>
+          Pembayaran terdeteksi berhasil! Paket langgananmu sedang/sudah aktif.
+          <div style="margin-top: 10px">
+            <a class="btn" href="/app.html">Buka editor portofolio</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <!-- Gunakan https://app.sandbox.midtrans.com/snap/snap.js untuk Sandbox, atau https://app.midtrans.com/snap/snap.js untuk Production -->
+    <script
+      id="midtrans-snap-script"
+      src="https://app.sandbox.midtrans.com/snap/snap.js"
+      data-client-key=""
+    ></script>
+    <script>
+      const HARGA_PAKET = {
+        bulanan: { nama: "Bulanan", jumlah: 49000, label: "Rp 49.000" },
+        tahunan: { nama: "Tahunan", jumlah: 399000, label: "Rp 399.000" },
+      };
+
+      const sb = supabase.createClient(
+        PROFOLIO.SUPABASE_URL,
+        PROFOLIO.SUPABASE_ANON_KEY,
+      );
+
+      if (PROFOLIO.MIDTRANS_CLIENT_KEY) {
+        document
+          .getElementById("midtrans-snap-script")
+          .setAttribute("data-client-key", PROFOLIO.MIDTRANS_CLIENT_KEY);
+      }
+
+      const params = new URLSearchParams(location.search);
+      const awalPaket = params.get("paket");
+      let paketAktif = HARGA_PAKET[awalPaket] ? awalPaket : "bulanan";
+      let sesiAktif = null;
+
+      const elAkun = document.getElementById("infoAkun");
+      const elPaket = document.getElementById("infoPaket");
+      const elHarga = document.getElementById("infoHarga");
+      const elBoxLogin = document.getElementById("boxLogin");
+      const elLinkLogin = document.getElementById("linkLogin");
+      const elBayarBtn = document.getElementById("bayarBtn");
+      const elMsg = document.getElementById("msg");
+      const elSukses = document.getElementById("suksesBox");
+
+      function setMsg(teks, ok = false) {
+        elMsg.textContent = teks || "";
+        elMsg.style.color = ok ? "#067647" : "#b42318";
+      }
+
+      function perbaruiUI() {
+        const info = HARGA_PAKET[paketAktif];
+        elPaket.textContent = info.nama;
+        elHarga.textContent = info.label;
+        document.querySelectorAll(".paket-opt").forEach((btn) => {
+          btn.setAttribute(
+            "aria-checked",
+            String(btn.dataset.paket === paketAktif),
+          );
+        });
+        elLinkLogin.href =
+          "/login.html?next=" +
+          encodeURIComponent("/bayar.html?paket=" + paketAktif);
+
+        if (sesiAktif?.user) {
+          elAkun.textContent = sesiAktif.user.email || sesiAktif.user.id;
+          elBoxLogin.hidden = true;
+          elBayarBtn.disabled = false;
+        } else {
+          elAkun.textContent = "Belum login";
+          elBoxLogin.hidden = false;
+          elBayarBtn.disabled = true;
+        }
+      }
+
+      document.querySelectorAll(".paket-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          paketAktif = btn.dataset.paket;
+          perbaruiUI();
+        });
+      });
+
+      (async () => {
+        const { data } = await sb.auth.getSession();
+        sesiAktif = data.session;
+        perbaruiUI();
+      })();
+
+      sb.auth.onAuthStateChange((_event, session) => {
+        sesiAktif = session;
+        perbaruiUI();
+      });
+
+      elBayarBtn.addEventListener("click", async () => {
+        setMsg("");
+        elSukses.hidden = true;
+
+        if (!sesiAktif?.access_token) {
+          elBoxLogin.hidden = false;
+          return setMsg("Silakan login terlebih dahulu sebelum membayar.");
+        }
+        if (!window.snap || typeof window.snap.pay !== "function") {
+          return setMsg(
+            "Script Midtrans Snap belum termuat. Periksa koneksi dan Client Key.",
+          );
+        }
+
+        elBayarBtn.disabled = true;
+        const labelAwal = elBayarBtn.textContent;
+        elBayarBtn.textContent = "Menyiapkan pembayaran...";
+
+        try {
+          const resp = await fetch("/api/midtrans/create-transaction", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + sesiAktif.access_token,
+            },
+            body: JSON.stringify({ paket: paketAktif }),
+          });
+
+          const hasil = await resp.json().catch(() => ({}));
+          if (!resp.ok || !hasil.token) {
+            throw new Error(hasil.error || "Gagal membuat transaksi Midtrans.");
+          }
+
+          window.snap.pay(hasil.token, {
+            onSuccess: () => {
+              elSukses.hidden = false;
+              setMsg(
+                "Pembayaran berhasil! Status langganan sedang diperbarui.",
+                true,
+              );
+            },
+            onPending: () => {
+              setMsg(
+                "Menunggu pembayaran selesai. Jika sudah bayar, status akan aktif otomatis setelah notifikasi Midtrans masuk.",
+                true,
+              );
+            },
+            onError: () => {
+              setMsg(
+                "Pembayaran gagal atau dibatalkan oleh penyedia pembayaran.",
+              );
+            },
+            onClose: () => {
+              setMsg("Jendela pembayaran ditutup sebelum selesai.");
+            },
+          });
+        } catch (err) {
+          setMsg(err.message || "Terjadi kesalahan saat memproses pembayaran.");
+        } finally {
+          elBayarBtn.disabled = !sesiAktif?.user;
+          elBayarBtn.textContent = labelAwal;
+        }
+      });
+    </script>
+  </body>
+</html>
