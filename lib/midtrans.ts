@@ -1,8 +1,18 @@
 import crypto from "node:crypto";
 
 export const HARGA_PAKET = {
-  bulanan: { nama: "Bulanan", jumlah: 49000, label: "Rp 49.000", durasiHari: 30 },
-  tahunan: { nama: "Tahunan", jumlah: 399000, label: "Rp 399.000", durasiHari: 365 },
+  bulanan: {
+    nama: "Bulanan",
+    jumlah: 50000,
+    label: "Rp 50.000",
+    durasiHari: 30,
+  },
+  tahunan: {
+    nama: "Tahunan",
+    jumlah: 500000,
+    label: "Rp 500.000",
+    durasiHari: 365,
+  },
 } as const;
 
 export type PaketBerbayar = keyof typeof HARGA_PAKET;

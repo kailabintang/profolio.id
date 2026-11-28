@@ -48,7 +48,7 @@ write("landing", c, h, sc)
 
 # login
 c, h, sc = build("login", "login.html")
-sc = [x.replace("Bulanan (Rp50.000/bln)", "Bulanan (Rp49.000/bln)").replace("Tahunan (Rp500.000/thn)", "Tahunan (Rp399.000/thn)") for x in sc]
+sc = [x.replace("Bulanan (Rp50.000/bln)", "Bulanan (Rp50.000/bln)").replace("Tahunan (Rp500.000/thn)", "Tahunan (Rp500.000/thn)") for x in sc]
 sc = [x.replace('if (!tujuan) tujuan = "/buat";', 'if (!tujuan) tujuan = "/buat";\n        if (!/^\\/(?!\\/)/.test(tujuan)) tujuan = "/buat";') for x in sc]
 write("login", c, h, sc)
 
