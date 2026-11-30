@@ -510,6 +510,226 @@
     }),
   };
 
+  // Bagian tambahan untuk contoh: tools, layanan, pengalaman, sertifikat, ajakan kerja sama.
+  const X = (tools, layanan, pengalaman, sertifikat, cta) => ({
+    tools,
+    layanan,
+    pengalaman,
+    sertifikat,
+    instagram: "@profolio.id",
+    ctaJudul: cta[0],
+    ctaTombol: cta[1],
+  });
+  const P = (posisi, tempat, periode, deskripsi) => ({
+    posisi,
+    tempat,
+    periode,
+    deskripsi,
+  });
+  const C = (nama, penerbit, tahun) => ({ nama, penerbit, tahun, tautan: "" });
+  const EXTRA = {
+    desain: X(
+      [
+        "Photoshop",
+        "Illustrator",
+        "Figma",
+        "Canva",
+        "InDesign",
+        "After Effects",
+      ],
+      ["Desain logo", "Identitas merek", "Konten media sosial", "Desain cetak"],
+      [
+        P(
+          "Desainer Grafis Magang",
+          "Studio Kreatif Nusa",
+          "2024 - sekarang",
+          "Membuat materi kampanye dan panduan merek untuk klien UMKM.",
+        ),
+        P(
+          "Desainer Lepas",
+          "Mandiri",
+          "2022 - 2024",
+          "Mengerjakan logo dan konten Instagram untuk 20+ usaha kecil.",
+        ),
+      ],
+      [
+        C("Desain Grafis Profesional", "Skill Academy", "2023"),
+        C("Juara 2 Lomba Poster Digital", "Kampus Merdeka", "2022"),
+      ],
+      ["Punya proyek desain?", "Ayo kerja sama"],
+    ),
+    fotografi: X(
+      ["Lightroom", "Photoshop", "Capture One"],
+      ["Foto lanskap", "Foto perjalanan", "Editorial"],
+      [
+        P(
+          "Fotografer Lepas",
+          "Mandiri",
+          "2019 - sekarang",
+          "Proyek editorial dan komersial di seluruh Indonesia.",
+        ),
+      ],
+      [C("Finalis Kompetisi Foto Alam", "Wildlife Indonesia", "2023")],
+      ["Butuh foto yang bercerita?", "Hubungi saya"],
+    ),
+    penulis: X(
+      ["Notion", "Word", "Google Analytics", "WordPress"],
+      ["Artikel SEO", "Naskah buku", "Penyuntingan", "Copywriting"],
+      [
+        P(
+          "Penulis Konten",
+          "Majalah Kata",
+          "2021 - sekarang",
+          "Menulis 8 artikel per bulan dengan rata-rata 40 ribu pembaca.",
+        ),
+        P(
+          "Reporter Magang",
+          "Harian Kota",
+          "2020 - 2021",
+          "Meliput liputan kampus dan komunitas.",
+        ),
+      ],
+      [C("Sertifikasi Penulisan Kreatif", "Komunitas Penulis", "2022")],
+      ["Punya cerita untuk ditulis?", "Mari ngobrol"],
+    ),
+    video: X(
+      ["Premiere Pro", "After Effects", "DaVinci Resolve", "CapCut"],
+      ["Penyuntingan video", "Motion graphics", "Iklan pendek"],
+      [
+        P(
+          "Video Editor",
+          "Studio Gerak",
+          "2022 - sekarang",
+          "Mengedit iklan dan konten media sosial untuk 15 merek.",
+        ),
+      ],
+      [
+        C(
+          "Juara 1 Festival Film Pendek Kampus",
+          "Universitas Nusantara",
+          "2023",
+        ),
+      ],
+      ["Mau videomu terlihat sinematik?", "Ayo kerja sama"],
+    ),
+    dev: X(
+      [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Supabase",
+        "Git",
+        "Figma",
+      ],
+      ["Website bisnis", "Aplikasi web", "Perbaikan performa"],
+      [
+        P(
+          "Frontend Developer Magang",
+          "Startup Lokal",
+          "2024",
+          "Membangun dasbor internal dengan React dan Supabase.",
+        ),
+        P(
+          "Pengembang Lepas",
+          "Mandiri",
+          "2022 - 2024",
+          "Membuat 12 website untuk usaha kecil.",
+        ),
+      ],
+      [
+        C("Belajar Dasar Pemrograman Web", "Dicoding", "2023"),
+        C("Juara 3 Hackathon Kampus", "Universitas Nusantara", "2023"),
+      ],
+      ["Punya ide produk digital?", "Hubungi saya"],
+    ),
+    uiux: X(
+      ["Figma", "Notion", "Photoshop", "Illustrator"],
+      ["Riset pengguna", "Desain antarmuka", "Prototipe", "Desain sistem"],
+      [
+        P(
+          "UI/UX Designer Magang",
+          "Aplikasi Kantin",
+          "2023 - 2024",
+          "Merancang ulang alur pesan makanan, antrean turun dari 25 ke 8 menit.",
+        ),
+      ],
+      [C("Google UX Design", "Coursera", "2023")],
+      ["Mau produkmu lebih mudah dipakai?", "Ayo diskusi"],
+    ),
+    ilustrator: X(
+      ["Procreate", "Photoshop", "Illustrator", "Blender"],
+      ["Ilustrasi buku anak", "Karakter", "Stiker"],
+      [
+        P(
+          "Ilustrator Lepas",
+          "Mandiri",
+          "2021 - sekarang",
+          "Mengilustrasi 6 buku anak dan 3 paket stiker.",
+        ),
+      ],
+      [C("Penghargaan Ilustrasi Terbaik", "Pameran Komik Kota", "2023")],
+      ["Punya cerita untuk digambar?", "Hubungi saya"],
+    ),
+    arsitek: X(
+      ["AutoCAD", "SketchUp", "Revit", "Lumion"],
+      ["Desain rumah", "Interior", "Gambar kerja"],
+      [
+        P(
+          "Asisten Arsitek",
+          "Biro Ruang Terang",
+          "2022 - sekarang",
+          "Menyusun gambar kerja dan visualisasi 3D untuk 10 proyek hunian.",
+        ),
+      ],
+      [C("Anggota Muda Ikatan Arsitek", "IAI", "2023")],
+      ["Mau merancang ruang impian?", "Mari bicara"],
+    ),
+    musisi: X(
+      ["FL Studio", "Ableton Live", "Logic Pro"],
+      ["Produksi musik", "Pengisi acara", "Musik untuk video"],
+      [
+        P(
+          "Musisi dan Produser",
+          "Mandiri",
+          "2020 - sekarang",
+          "Merilis 2 EP dan tampil di 30+ acara.",
+        ),
+      ],
+      [C("Finalis Festival Musik Muda", "Bandung Sound", "2023")],
+      ["Butuh musik untuk acaramu?", "Hubungi saya"],
+    ),
+    kreator: X(
+      ["CapCut", "Canva", "Instagram", "TikTok"],
+      ["Konten ulasan", "Kolaborasi merek", "Video pendek"],
+      [
+        P(
+          "Content Creator",
+          "Mandiri",
+          "2021 - sekarang",
+          "Membuat konten dengan 1,2 juta total tayangan per bulan.",
+        ),
+      ],
+      [C("Creator Partner Program", "TikTok", "2023")],
+      ["Mau mereknya dikenal?", "Ayo kolaborasi"],
+    ),
+    umum: X(
+      ["Canva", "Word", "Excel", "Notion"],
+      ["Administrasi", "Presentasi", "Riset"],
+      [
+        P(
+          "Staf Magang",
+          "Perusahaan Maju",
+          "2023",
+          "Mengelola data dan membuat presentasi bulanan.",
+        ),
+      ],
+      [C("Sertifikat Pelatihan Kerja", "Balai Latihan Kerja", "2023")],
+      ["Terbuka untuk peluang baru", "Hubungi saya"],
+    ),
+  };
+
   const mk = (id, nama, kat, desk, bg, sw, contoh) => ({
     id,
     nama,
@@ -517,7 +737,8 @@
     desk,
     bg,
     sw,
-    sampel: () => Object.assign({}, S[contoh](), { tema: id }),
+    sampel: () =>
+      Object.assign({}, S[contoh](), EXTRA[contoh] || {}, { tema: id }),
   });
 
   window.PF_TEMA = [
