@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
-import { verifyMidtransSignature } from "@/lib/midtrans";
+import { HARGA_PAKET, verifyMidtransSignature } from "@/lib/midtrans";
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,11 +20,11 @@ export async function POST(req: NextRequest) {
     });
 
     if (!valid) {
-      return NextResponse.json({ error: "Signature tidak valid." }, { status: 401 });
+      return NextResponse.json(
+        { error: "Signature tidak valid." },
+        { status: 401 },
+      );
     }
-
-    const parts = orderId.split("-");
-    const userPrefix = parts[3] || "";
 
     let statusBaru: "pending" | "active" | "cancelled" = "pending";
     if (
@@ -37,26 +37,45 @@ export async function POST(req: NextRequest) {
     }
 
     const admin = createSupabaseAdmin();
-    const { data: rows } = await admin
+    const { data: target } = await admin
       .from("langganan_pengguna")
-      .select("id, user_id")
-      .eq("status", "pending")
-      .order("created_at", { ascending: false })
-      .limit(30);
+      .select("id, user_id, paket, status")
+      .eq("order_id", orderId)
+      .maybeSingle();
 
-    const target = (rows || []).find((r) =>
-      String(r.user_id || "").replace(/-/g, "").startsWith(userPrefix),
-    );
-
-    if (target) {
-      await admin
-        .from("langganan_pengguna")
-        .update({
-          status: statusBaru,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", target.id);
+    if (!target) {
+      // Notifikasi untuk order yang tidak kita kenal (mis. tombol "Test" di dashboard Midtrans).
+      return NextResponse.json({ ok: true, catatan: "order tidak ditemukan" });
     }
+
+    // Jangan menurunkan langganan yang sudah aktif karena notifikasi susulan.
+    if (target.status === "active" && statusBaru !== "active") {
+      return NextResponse.json({ ok: true });
+    }
+
+    const update: Record<string, unknown> = {
+      status: statusBaru,
+      updated_at: new Date().toISOString(),
+    };
+
+    if (statusBaru === "active" && target.status !== "active") {
+      const durasi =
+        HARGA_PAKET[target.paket as keyof typeof HARGA_PAKET]?.durasiHari ?? 30;
+      // Perpanjang dari masa aktif yang masih berjalan, kalau ada.
+      const { data: aktif } = await admin
+        .from("langganan_pengguna")
+        .select("berlaku_sampai")
+        .eq("user_id", target.user_id)
+        .eq("status", "active");
+      let dasar = Date.now();
+      for (const r of aktif || []) {
+        const t = r.berlaku_sampai ? new Date(r.berlaku_sampai).getTime() : 0;
+        if (t > dasar) dasar = t;
+      }
+      update.berlaku_sampai = new Date(dasar + durasi * 86400000).toISOString();
+    }
+
+    await admin.from("langganan_pengguna").update(update).eq("id", target.id);
 
     return NextResponse.json({ ok: true });
   } catch (err) {

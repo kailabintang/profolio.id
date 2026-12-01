@@ -49,11 +49,12 @@ export async function POST(req: NextRequest) {
       user_id: authData.user.id,
       paket,
       status: "pending",
+      order_id: orderId,
     });
 
     if (insertErr) {
       return NextResponse.json(
-        { error: "Gagal mencatat pengajuan langganan." },
+        { error: "Gagal mencatat pengajuan langganan: " + insertErr.message },
         { status: 500 },
       );
     }
