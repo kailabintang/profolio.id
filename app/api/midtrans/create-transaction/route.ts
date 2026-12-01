@@ -5,21 +5,32 @@ import { getMidtransSnapUrl, HARGA_PAKET, PaketBerbayar } from "@/lib/midtrans";
 export async function POST(req: NextRequest) {
   try {
     const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    const token = authHeader.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : "";
     if (!token) {
-      return NextResponse.json({ error: "Sesi login diperlukan." }, { status: 401 });
+      return NextResponse.json(
+        { error: "Sesi login diperlukan." },
+        { status: 401 },
+      );
     }
 
     const admin = createSupabaseAdmin();
     const { data: authData, error: authErr } = await admin.auth.getUser(token);
     if (authErr || !authData.user) {
-      return NextResponse.json({ error: "Token pengguna tidak valid." }, { status: 401 });
+      return NextResponse.json(
+        { error: "Token pengguna tidak valid." },
+        { status: 401 },
+      );
     }
 
     const body = await req.json().catch(() => ({}));
     const paket = body?.paket as PaketBerbayar;
     if (!paket || !(paket in HARGA_PAKET)) {
-      return NextResponse.json({ error: "Paket tidak valid." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Paket tidak valid." },
+        { status: 400 },
+      );
     }
 
     const serverKey = process.env.MIDTRANS_SERVER_KEY || "";
@@ -75,10 +86,18 @@ export async function POST(req: NextRequest) {
 
     const snapData = await snapResp.json().catch(() => ({}));
     if (!snapResp.ok || !snapData.token) {
-      return NextResponse.json(
-        { error: snapData.error_messages?.[0] || "Gagal membuat transaksi Midtrans." },
-        { status: 502 },
+      console.error(
+        "Midtrans Snap error",
+        snapResp.status,
+        JSON.stringify(snapData),
       );
+      const detail =
+        snapData.error_messages?.[0] ||
+        snapData.status_message ||
+        (snapResp.status === 401
+          ? "Server Key ditolak Midtrans (cek key & mode sandbox/production)."
+          : `Midtrans membalas status ${snapResp.status}.`);
+      return NextResponse.json({ error: detail }, { status: 502 });
     }
 
     return NextResponse.json({
@@ -87,7 +106,8 @@ export async function POST(req: NextRequest) {
       order_id: orderId,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Terjadi kesalahan server.";
+    const message =
+      err instanceof Error ? err.message : "Terjadi kesalahan server.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
