@@ -36,15 +36,44 @@ export async function POST(req: NextRequest) {
       statusBaru = "cancelled";
     }
 
+    console.log("Midtrans webhook", {
+      orderId,
+      transactionStatus,
+      fraudStatus,
+      statusBaru,
+    });
+
     const admin = createSupabaseAdmin();
-    const { data: target } = await admin
+    let { data: target, error: cariErr } = await admin
       .from("langganan_pengguna")
       .select("id, user_id, paket, status")
       .eq("order_id", orderId)
       .maybeSingle();
+    if (cariErr) console.error("Webhook cari order_id gagal:", cariErr.message);
+
+    if (!target) {
+      // Cadangan: cocokkan lewat awalan user id di order_id (untuk baris lama tanpa order_id).
+      const userPrefix = orderId.split("-")[3] || "";
+      const { data: rows } = await admin
+        .from("langganan_pengguna")
+        .select("id, user_id, paket, status")
+        .is("order_id", null)
+        .eq("status", "pending")
+        .order("created_at", { ascending: false })
+        .limit(30);
+      target =
+        (rows || []).find(
+          (r) =>
+            userPrefix &&
+            String(r.user_id || "")
+              .replace(/-/g, "")
+              .startsWith(userPrefix),
+        ) || null;
+    }
 
     if (!target) {
       // Notifikasi untuk order yang tidak kita kenal (mis. tombol "Test" di dashboard Midtrans).
+      console.warn("Webhook: order tidak ditemukan", orderId);
       return NextResponse.json({ ok: true, catatan: "order tidak ditemukan" });
     }
 
@@ -75,7 +104,15 @@ export async function POST(req: NextRequest) {
       update.berlaku_sampai = new Date(dasar + durasi * 86400000).toISOString();
     }
 
-    await admin.from("langganan_pengguna").update(update).eq("id", target.id);
+    const { error: upErr } = await admin
+      .from("langganan_pengguna")
+      .update(update)
+      .eq("id", target.id);
+    if (upErr) {
+      console.error("Webhook update gagal:", upErr.message);
+      return NextResponse.json({ error: upErr.message }, { status: 500 });
+    }
+    console.log("Webhook: langganan diperbarui", target.id, update.status);
 
     return NextResponse.json({ ok: true });
   } catch (err) {
