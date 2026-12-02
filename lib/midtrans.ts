@@ -46,3 +46,9 @@ export function verifyMidtransSignature(params: {
   const expected = crypto.createHash("sha512").update(raw).digest("hex");
   return params.signatureKey === expected;
 }
+
+export function getMidtransApiBase(): string {
+  return isMidtransProduction()
+    ? "https://api.midtrans.com"
+    : "https://api.sandbox.midtrans.com";
+}
